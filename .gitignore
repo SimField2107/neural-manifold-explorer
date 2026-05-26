@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# data generation
+data_gen/venv/
+data_gen/output/
+*.npy
