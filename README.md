@@ -2,23 +2,29 @@
 
 Interactive 3D visualization for exploring high-dimensional embeddings projected into 3D space using UMAP. Navigate through learned representations from neural networks and see how models cluster similar data.
 
+## Design
+
+Blueprint / technical-drawing aesthetic with a scientific-paper layout:
+- Warm paper-white background with subtle cyan grid
+- IBM Plex font family (Sans, Mono, Serif)
+- Oxblood accent for selections and highlights
+- Document-style vertical layout with sections: Abstract, Figure, Table, Methodology
+
 ## Features
 
-- **3D Point Cloud Visualization**: Explore 5,000 data points rendered as instanced octahedrons using Three.js and React Three Fiber
-- **Three Datasets**: 
-  - MNIST (handwritten digits) - clean, well-separated clusters
-  - CIFAR-10 (natural images) - messier clusters showing model confusion
-  - 20-Newsgroups (text posts) - semantic clustering across topics
-- **Interactive Inspection**: Click any point to see the original image/text, class label, and nearest neighbors
-- **Physics Simulation**: Toggle a physics engine where similar points attract and dissimilar points repel
-- **Class Filtering**: Click legend items to isolate specific classes
+- **3D Point Cloud**: 5,000 data points as instanced octahedrons with drafting-style dimension ticks
+- **Three Datasets**: MNIST, CIFAR-10, 20-Newsgroups with class-balanced samples
+- **Point Inspection**: Click to see specimen card with image/text, class info, and k-NN neighbors
+- **Leader Lines**: Selected points get blueprint-style callout annotations
+- **Physics Simulation**: Anchor/repel/attract forces to explore cluster dynamics
+- **Class Filtering**: Table-based class isolation with click-to-filter
 
 ## Tech Stack
 
 - Next.js 15 / React 19 / TypeScript
-- Three.js / React Three Fiber / Drei / Postprocessing
+- Three.js / React Three Fiber / Drei
 - Tailwind CSS v4
-- Zustand (state management)
+- Zustand
 
 ## Getting Started
 
@@ -49,50 +55,36 @@ python build_sprites.py --dataset all
 
 ## Controls
 
-- **Orbit/Pan/Zoom**: Mouse drag / right-click / scroll
+- **Orbit/Pan/Zoom**: Mouse drag / right-drag / scroll
 - **Select Point**: Click on a point
 - **Deselect**: Click empty space or press Escape
-- **Filter Classes**: Click legend items
-- **Physics**: Toggle in left panel, adjust sliders
+- **Filter Classes**: Click table rows
 
 ## Architecture
 
 ```
 src/
   components/
-    ManifoldExplorer.tsx   # Main layout
+    ManifoldExplorer.tsx     # Main document layout
+    document/
+      Header.tsx             # Title bar + revision stamp
+      AbstractSection.tsx    # Paper abstract
+      FigureSection.tsx      # 3D canvas + controls
+      Footer.tsx             # Drawn by credit
     canvas/
-      Scene.tsx            # R3F scene setup
-      PointCloud.tsx       # Instanced mesh rendering
+      Scene.tsx              # R3F scene (light theme)
+      PointCloud.tsx         # Instanced mesh rendering
+      LeaderLine.tsx         # Selection callout overlay
     ui/
-      HUD.tsx             # Title, FPS counter
-      DatasetSwitcher.tsx # Dataset tabs
-      PhysicsPanel.tsx    # Physics controls
-      InspectorPanel.tsx  # Point details + neighbors
-      Legend.tsx          # Class legend with filtering
+      InspectorCard.tsx      # Specimen card for selected point
+      LoadingBar.tsx         # Progress indicator
+      Panel.tsx              # Shared panel styling
   lib/
-    physics/
-      worker.ts           # Web Worker for physics simulation
-      simulation.ts       # Force calculations
-      spatialHash.ts      # Spatial partitioning for performance
-    data/
-      loader.ts           # Dataset fetching and parsing
-      types.ts            # TypeScript interfaces
-    colors.ts             # Class color palette
-    store.ts              # Zustand state management
-  hooks/
-    useDataset.ts         # Dataset loading hook
-    usePhysics.ts         # Physics worker integration
-    useFps.ts             # FPS measurement
+    physics/                 # Web Worker simulation
+    data/                    # Dataset loading
+    colors.ts                # Blueprint palette
+    store.ts                 # Zustand state
 ```
-
-## Performance
-
-- Uses `InstancedMesh` for single draw call rendering of 5,000 points
-- Physics runs in a Web Worker to avoid blocking the main thread
-- Spatial hash grid for O(N) neighbor lookups instead of O(N²)
-- Throttled pointer events for responsive hovering
-- Lazy dataset loading (only active dataset is in memory)
 
 ## License
 

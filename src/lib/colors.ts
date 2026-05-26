@@ -1,18 +1,23 @@
-export const ACCENT = "#4fb3a9";
-export const ACCENT_DIM = "#3a8a82";
-export const BACKGROUND = "#0b0c0e";
+export const PAPER = "#f4f1e8";
+export const PAPER_LIGHT = "#faf8f3";
+export const INK = "#1f2937";
+export const INK_SOFT = "#4b5563";
+export const CYAN = "#3a7ca5";
+export const CYAN_SOFT = "#c8d8e2";
+export const RULE_FADED = "#d4c9a8";
+export const OXBLOOD = "#c25450";
 
 export const CLASS_PALETTE = [
-  "#e07a5f", // terracotta
-  "#81b29a", // sage
-  "#f2cc8f", // sand
-  "#3d405b", // slate blue
-  "#a8dadc", // powder blue
-  "#e9c46a", // golden
-  "#f4a261", // sandy brown
-  "#264653", // dark teal
-  "#9c89b8", // lavender
-  "#f08080", // light coral
+  "#2A4858", // deep teal
+  "#A03830", // brick red
+  "#D17A22", // ochre
+  "#5B6F3E", // olive
+  "#3C6478", // navy
+  "#7F3D6B", // plum
+  "#A28330", // mustard
+  "#6B4C2A", // umber
+  "#4D7A85", // slate blue
+  "#8C4A2B", // rust
 ] as const;
 
 export function getClassColor(classIndex: number): string {

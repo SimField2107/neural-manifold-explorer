@@ -4,7 +4,7 @@ import { useRef, useMemo, useEffect, useCallback } from "react";
 import { useFrame, ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
 import { useManifoldStore } from "@/lib/store";
-import { getClassColor, hexToRgb, ACCENT } from "@/lib/colors";
+import { getClassColor, hexToRgb, OXBLOOD } from "@/lib/colors";
 import type { LoadedDataset } from "@/lib/data/types";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 
@@ -68,8 +68,7 @@ export function PointCloud({ dataset, controlsRef, physicsPositions }: PointClou
   }, [physicsPositions]);
 
   const tempObject = useMemo(() => new THREE.Object3D(), []);
-  const tempColor = useMemo(() => new THREE.Color(), []);
-  const accentRgb = useMemo(() => hexToRgb(ACCENT), []);
+  const oxbloodRgb = useMemo(() => hexToRgb(OXBLOOD), []);
 
   useEffect(() => {
     const mesh = meshRef.current;
@@ -89,7 +88,7 @@ export function PointCloud({ dataset, controlsRef, physicsPositions }: PointClou
     mesh.instanceMatrix.needsUpdate = true;
   }, [basePositions, pointCount, tempObject]);
 
-  useFrame((_, delta) => {
+  useFrame(() => {
     const mesh = meshRef.current;
     const colorAttr = colorRef.current;
     if (!mesh || !colorAttr) return;
@@ -118,11 +117,7 @@ export function PointCloud({ dataset, controlsRef, physicsPositions }: PointClou
       const targetY = currentPositions.current[idx + 1];
       const targetZ = currentPositions.current[idx + 2];
 
-      tempObject.position.set(
-        targetX * pointT,
-        targetY * pointT,
-        targetZ * pointT
-      );
+      tempObject.position.set(targetX * pointT, targetY * pointT, targetZ * pointT);
 
       const scale = (isHovered || isSelected ? HOVER_SCALE : 1) * pointT;
       tempObject.scale.setScalar(Math.max(0.01, scale));
@@ -130,7 +125,7 @@ export function PointCloud({ dataset, controlsRef, physicsPositions }: PointClou
       mesh.setMatrixAt(i, tempObject.matrix);
 
       if (isHovered || isSelected) {
-        colorAttr.setXYZ(i, accentRgb[0], accentRgb[1], accentRgb[2]);
+        colorAttr.setXYZ(i, oxbloodRgb[0], oxbloodRgb[1], oxbloodRgb[2]);
       } else {
         const baseR = colors[idx];
         const baseG = colors[idx + 1];
@@ -207,10 +202,9 @@ export function PointCloud({ dataset, controlsRef, physicsPositions }: PointClou
       <octahedronGeometry args={[POINT_SIZE, 0]} />
       <meshStandardMaterial
         vertexColors
-        roughness={0.4}
-        metalness={0.2}
-        emissive="#000000"
-        emissiveIntensity={0}
+        roughness={0.5}
+        metalness={0.1}
+        flatShading
       />
       <instancedBufferAttribute
         ref={colorRef}

@@ -1,9 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import { OrbitControls, GizmoHelper, GizmoViewport, Grid } from "@react-three/drei";
-import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import { PointCloud } from "./PointCloud";
 import { useManifoldStore, useCurrentDataset } from "@/lib/store";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
@@ -25,8 +24,8 @@ export function Scene({ onFrame, physicsPositions }: SceneProps) {
 
   return (
     <>
-      <ambientLight intensity={0.6} />
-      <pointLight position={[10, 10, 10]} intensity={0.5} />
+      <ambientLight intensity={0.9} />
+      <directionalLight position={[5, 8, 3]} intensity={0.6} />
 
       <OrbitControls
         ref={controlsRef}
@@ -44,10 +43,10 @@ export function Scene({ onFrame, physicsPositions }: SceneProps) {
           position={[0, -1.5, 0]}
           cellSize={0.5}
           cellThickness={0.5}
-          cellColor="#1f2227"
+          cellColor="#3a7ca5"
           sectionSize={2}
           sectionThickness={1}
-          sectionColor="#2a2e35"
+          sectionColor="#1f2937"
           fadeDistance={8}
           fadeStrength={1}
           followCamera={false}
@@ -64,19 +63,10 @@ export function Scene({ onFrame, physicsPositions }: SceneProps) {
 
       <GizmoHelper alignment="bottom-left" margin={[60, 60]}>
         <GizmoViewport
-          axisColors={["#e07a5f", "#81b29a", "#a8dadc"]}
-          labelColor="#e8e8e8"
+          axisColors={["#3a7ca5", "#5B6F3E", "#c25450"]}
+          labelColor="#1f2937"
         />
       </GizmoHelper>
-
-      <EffectComposer>
-        <Bloom
-          luminanceThreshold={0.6}
-          luminanceSmoothing={0.9}
-          intensity={0.4}
-          mipmapBlur
-        />
-      </EffectComposer>
     </>
   );
 }
